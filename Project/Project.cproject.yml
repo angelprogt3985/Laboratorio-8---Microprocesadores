@@ -1,0 +1,27 @@
+# A project translates into one executable or library.
+project:
+  define:
+    - STM32G431xx
+  add-path:
+    - ./Device
+
+  groups:
+    - group: Source Files
+      files:
+        - file: ./main.s
+    - group: Device Startup
+      files:
+        - file: ./Device/startup_stm32g431xx.s
+        - file: ./Device/system_stm32g4xx.c
+
+  # List components to use for your application.
+  # A software component is a re-usable unit that may be configurable.
+  components:
+    - component: ARM::CMSIS:CORE
+
+  # List executable file formats to be generated.
+  output:
+    type:
+      - elf
+      - hex
+      - map
